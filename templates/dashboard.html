@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <i class="fas fa-users fa-2x" style="color: var(--teal);"></i>
+            <h3 class="stat-number mt-2">{{ total_siswa }}</h3>
+            <p class="text-muted">Total Siswa</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <i class="fas fa-exclamation-triangle fa-2x" style="color: #ffc107;"></i>
+            <h3 class="stat-number mt-2">{{ total_pelanggaran }}</h3>
+            <p class="text-muted">Total Pelanggaran</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <i class="fas fa-star fa-2x" style="color: #dc3545;"></i>
+            <h3 class="stat-number mt-2">{{ total_poin }}</h3>
+            <p class="text-muted">Total Poin</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-trophy"></i> Top 5 Siswa Pelanggar Terbanyak</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIS</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Jumlah</th>
+                        <th>Total Poin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in top_siswa %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ s.nis }}</td>
+                        <td><strong>{{ s.nama_siswa }}</strong></td>
+                        <td>{{ s.kelas }}</td>
+                        <td>{{ s.jumlah }}x</td>
+                        <td>
+                            <span class="badge {% if s.poin > 50 %}bg-danger{% elif s.poin > 30 %}bg-warning{% else %}bg-success{% endif %}">
+                                {{ s.poin }} poin
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">Belum ada data</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

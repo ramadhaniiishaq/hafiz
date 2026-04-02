@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Tambah Jenis Pelanggaran{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="mb-4">
+                <h2 class="fw-bold">
+                    <i class="fas fa-plus-circle me-2" style="color: var(--teal);"></i>
+                    Tambah Jenis Pelanggaran
+                </h2>
+                <p class="text-muted">Tambahkan jenis pelanggaran baru beserta poinnya</p>
+            </div>
+            
+            <!-- Form Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Form Jenis Pelanggaran
+                </div>
+                <div class="card-body">
+                    <form method="POST" id="formPelanggaran">
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-tag me-1"></i> Nama Pelanggaran
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       name="nama_pelanggaran" 
+                                       id="nama_pelanggaran"
+                                       placeholder="Contoh: Membuang sampah sembarangan"
+                                       required>
+                                <small class="text-muted">Masukkan nama pelanggaran dengan jelas</small>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-star me-1"></i> Poin
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       name="poin" 
+                                       id="poin"
+                                       placeholder="Contoh: 10"
+                                       min="1"
+                                       max="100"
+                                       required>
+                                <small class="text-muted">Poin pelanggaran (1-100)</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-palette me-1"></i> Warna Badge (Opsional)
+                            </label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select class="form-select" id="warna_badge" name="warna_badge">
+                                        <option value="danger">Merah (Berat) - Default</option>
+                                        <option value="warning">Kuning (Sedang)</option>
+                                        <option value="success">Hijau (Ringan)</option>
+                                        <option value="info">Biru (Informasi)</option>
+                                        <option value="primary">Biru Tua</option>
+                                        <option value="secondary">Abu-abu</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="text-muted">Preview:</span>
+                                        <span class="badge" id="previewBadge" style="background: linear-gradient(135deg, #EF4444, #F87171); color: white; padding: 0.5rem 1rem;">
+                                            Contoh Badge
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Informasi:</strong> Jenis pelanggaran yang sudah ditambahkan akan langsung tersedia di halaman pencatatan pelanggaran.
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('jenis_pelanggaran') }}" class="btn btn-secondary flex-grow-1">
+                                <i class="fas fa-arrow-left me-2"></i> Kembali
+                            </a>
+                            <button type="submit" class="btn btn-primary flex-grow-1" id="submitBtn">
+                                <i class="fas fa-save me-2"></i> Simpan Pelanggaran
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Tips Section -->
+            <div class="card mt-4 bg-light">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-lightbulb fa-2x" style="color: var(--teal);"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h6 class="mb-2"><i class="fas fa-tips"></i> Tips Penentuan Poin:</h6>
+                            <p class="text-muted mb-0 small">
+                                • <strong>Ringan (1-15 poin):</strong> Pelanggaran kecil seperti terlambat, seragam tidak rapi<br>
+                                • <strong>Sedang (16-30 poin):</strong> Pelanggaran seperti tidak mengerjakan tugas, keluar kelas tanpa izin<br>
+                                • <strong>Berat (31-50 poin):</strong> Pelanggaran seperti berkata kasar, membawa HP saat belajar<br>
+                                • <strong>Sangat Berat (>50 poin):</strong> Pelanggaran serius seperti perundungan, membawa rokok
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Additional styles */
+    .badge-preview {
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(41, 161, 156, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .badge-preview {
+            margin-top: 0.5rem;
+        }
+    }
+</style>
+
+<script>
+    // Preview Badge Color
+    const warnaSelect = document.getElementById('warna_badge');
+    const previewBadge = document.getElementById('previewBadge');
+    
+    const warnaMap = {
+        'danger': 'linear-gradient(135deg, #EF4444, #F87171)',
+        'warning': 'linear-gradient(135deg, #F59E0B, #FBBF24)',
+        'success': 'linear-gradient(135deg, #10B981, #34D399)',
+        'info': 'linear-gradient(135deg, #06B6D4, #22D3EE)',
+        'primary': 'linear-gradient(135deg, #3B82F6, #60A5FA)',
+        'secondary': 'linear-gradient(135deg, #6B7280, #9CA3AF)'
+    };
+    
+    warnaSelect.addEventListener('change', function() {
+        const warna = this.value;
+        previewBadge.style.background = warnaMap[warna];
+    });
+    
+    // Form Submit Loading
+    const form = document.getElementById('formPelanggaran');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    form.addEventListener('submit', function() {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Menyimpan...';
+    });
+    
+    // Auto close alerts
+    setTimeout(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                const closeBtn = alert.querySelector('.btn-close');
+                if (closeBtn) closeBtn.click();
+            }, 5000);
+        });
+    }, 1000);
+    
+    // Validate poin
+    const poinInput = document.getElementById('poin');
+    poinInput.addEventListener('input', function() {
+        let value = parseInt(this.value);
+        if (value < 1) this.value = 1;
+        if (value > 100) this.value = 100;
+    });
+    
+    // Capitalize first letter of nama pelanggaran
+    const namaInput = document.getElementById('nama_pelanggaran');
+    namaInput.addEventListener('blur', function() {
+        if (this.value) {
+            this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+        }
+    });
+</script>
+{% endblock %}

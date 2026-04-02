@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Data Jenis Pelanggaran{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold">
+                <i class="fas fa-list me-2" style="color: var(--teal);"></i>
+                Data Jenis Pelanggaran
+            </h2>
+            <p class="text-muted mb-0">Kelola jenis pelanggaran dan poinnya</p>
+        </div>
+        <a href="{{ url_for('tambah_jenis_pelanggaran') }}" class="btn btn-primary">
+            <i class="fas fa-plus-circle me-2"></i> Tambah Jenis Pelanggaran
+        </a>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <i class="fas fa-list fa-2x mb-2" style="color: var(--teal);"></i>
+                <h3 class="stat-number">{{ pelanggaran|length }}</h3>
+                <p class="text-muted mb-0">Total Jenis Pelanggaran</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <i class="fas fa-chart-line fa-2x mb-2" style="color: #F59E0B;"></i>
+                <h3 class="stat-number">
+                    {% if pelanggaran %}
+                        {{ (pelanggaran|sum(attribute='poin') / pelanggaran|length)|round(0)|int }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h3>
+                <p class="text-muted mb-0">Rata-rata Poin</p>
+            </div>
+        </div>
+    <!-- Data Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-table me-2"></i> Daftar Jenis Pelanggaran
+            <span class="badge bg-info ms-2">{{ pelanggaran|length }} Data</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Pelanggaran</th>
+                            <th>Poin</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in pelanggaran %}
+                        <tr>
+                            <td width="60">{{ loop.index }}</td>
+                            <td>
+                                <strong>{{ p.nama_pelanggaran }}</strong>
+                            </td>
+                            <td width="100">
+                                <span class="badge {% if p.poin > 50 %}bg-danger{% elif p.poin > 30 %}bg-warning{% else %}bg-success{% endif %}">
+                                    <i class="fas fa-star me-1"></i> {{ p.poin }} poin
+                                </span>
+                            </td>
+                            <td width="120">
+                                {% if p.poin <= 15 %}
+                                    <span class="badge bg-success">Ringan</span>
+                                {% elif p.poin <= 30 %}
+                                    <span class="badge bg-warning">Sedang</span>
+                                {% elif p.poin <= 50 %}
+                                    <span class="badge bg-danger">Berat</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Sangat Berat</span>
+                                {% endif %}
+                            </td>
+                            <td width="120">
+                                <div class="btn-group" role="group">
+                                    <a href="{{ url_for('edit_jenis_pelanggaran', id=p.id_pelanggaran) }}" 
+                                       class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button onclick="confirmDelete({{ p.id_pelanggaran }}, '{{ p.nama_pelanggaran }}')" 
+                                            class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                                <p class="mb-0">Belum ada data jenis pelanggaran</p>
+                                <a href="{{ url_for('tambah_jenis_pelanggaran') }}" class="btn btn-primary mt-3">
+                                    <i class="fas fa-plus-circle"></i> Tambah Jenis Pelanggaran
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tips -->
+    <div class="card mt-4 bg-light">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <i class="fas fa-chart-simple fa-2x" style="color: var(--teal);"></i>
+                </div>
+                <div class="col-md-10">
+                    <h6 class="mb-2"><i class="fas fa-info-circle"></i> Kategori Poin:</h6>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div><span class="badge bg-success">Ringan (1-15 poin)</span></div>
+                        <div><span class="badge bg-warning">Sedang (16-30 poin)</span></div>
+                        <div><span class="badge bg-danger">Berat (31-50 poin)</span></div>
+                        <div><span class="badge bg-danger">Sangat Berat (>50 poin)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmDelete(id, nama) {
+        if (confirm(`Apakah Anda yakin ingin menghapus jenis pelanggaran "${nama}"?\n\nPelanggaran yang sudah dicatat tidak akan terpengaruh.`)) {
+            window.location.href = `/hapus_jenis_pelanggaran/${id}`;
+        }
+    }
+    
+    // Auto close alerts
+    setTimeout(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                const closeBtn = alert.querySelector('.btn-close');
+                if (closeBtn) closeBtn.click();
+            }, 5000);
+        });
+    }, 1000);
+</script>
+{% endblock %}

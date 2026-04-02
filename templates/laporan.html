@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h4><i class="fas fa-file-alt"></i> Laporan Pelanggaran</h4>
+    <button onclick="window.print()" class="btn btn-purple">
+        <i class="fas fa-print"></i> Cetak
+    </button>
+</div>
+
+<!-- Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label">Dari Tanggal</label>
+                <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Sampai Tanggal</label>
+                <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Statistik -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h6 class="mb-0">Statistik per Siswa</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>NIS</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Jumlah</th>
+                        <th>Total Poin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in statistik %}
+                    <tr>
+                        <td>{{ s.nis }}</td>
+                        <td>{{ s.nama_siswa }}</td>
+                        <td>{{ s.kelas }}</td>
+                        <td>{{ s.jumlah }}x</td>
+                        <td>{{ s.poin }} poin</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">Belum ada data</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Detail Pelanggaran -->
+<div class="card">
+    <div class="card-header">
+        <h6 class="mb-0">Detail Pelanggaran</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>NIS</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Pelanggaran</th>
+                        <th>Poin</th>
+                        <th>Keterangan</th>
+                    </thead>
+                <tbody>
+                    {% for p in pelanggaran %}
+                    <tr>
+                        <td>{{ p.tanggal }}</td>
+                        <td>{{ p.nis }}</td>
+                        <td>{{ p.nama_siswa }}</td>
+                        <td>{{ p.kelas }}</td>
+                        <td>{{ p.nama_pelanggaran }}</td>
+                        <td>{{ p.poin }}</td>
+                        <td>{{ p.keterangan or '-' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">Belum ada data</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style media="print">
+    .btn, .navbar, .footer {
+        display: none;
+    }
+    .card {
+        box-shadow: none;
+    }
+</style>
+{% endblock %}

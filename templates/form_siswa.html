@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">{{ title }} Siswa</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">NIS</label>
+                        <input type="text" name="nis" class="form-control" value="{{ siswa.nis if siswa else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" name="nama" class="form-control" value="{{ siswa.nama_siswa if siswa else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kelas</label>
+                        <select name="kelas" class="form-select" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="X" {% if siswa and siswa.kelas == 'X' %}selected{% endif %}>X</option>
+                            <option value="XI" {% if siswa and siswa.kelas == 'XI' %}selected{% endif %}>XI</option>
+                            <option value="XII" {% if siswa and siswa.kelas == 'XII' %}selected{% endif %}>XII</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ siswa.email if siswa else '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">password</label>
+                        <input type="password" name="password" class="form-control" value="{{ siswa.email if siswa else '' }}">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('siswa') }}" class="btn btn-secondary">Batal</a>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

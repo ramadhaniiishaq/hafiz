@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h4><i class="fas fa-users"></i> Data Siswa</h4>
+    <a href="{{ url_for('tambah_siswa') }}" class="btn btn-purple">
+        <i class="fas fa-plus"></i> Tambah Siswa
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>NIS</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Email</th>
+                        <th>Pelanggaran</th>
+                        <th>Poin</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in siswa %}
+                    <tr>
+                        <td>{{ s.nis }}</td>
+                        <td><strong>{{ s.nama_siswa }}</strong></td>
+                        <td>{{ s.kelas }}</td>
+                        <td>{{ s.email or '-' }}</td>
+                        <td>{{ s.jumlah_pelanggaran }}x</td>
+                        <td>
+                            <span class="badge {% if s.total_poin > 50 %}bg-danger{% elif s.total_poin > 30 %}bg-warning{% else %}bg-success{% endif %}">
+                                {{ s.total_poin }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('edit_siswa', id=s.id_siswa) }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{{ url_for('hapus_siswa', id=s.id_siswa) }}" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">Belum ada data siswa</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
